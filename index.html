@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michi Café | Café & Ronroneos</title>
+    <style>
+        /* CSS - Estilos Visuales */
+        :root {
+            --principal: #6F4E37; /* Color Café */
+            --secundario: #C2B280; /* Arena/Crema */
+            --acento: #FFB6C1; /* Rosa gatito */
+            --oscuro: #2D1E17;
+            --blanco: #FAF9F6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--blanco);
+            color: var(--oscuro);
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: var(--principal);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero h2 { font-size: 3rem; margin-bottom: 0; }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .menu-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card-content { padding: 1.5rem; text-align: center; }
+
+        .btn-pedido {
+            background-color: #25D366; /* Color WhatsApp */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 2rem auto;
+            transition: background 0.3s;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .btn-pedido:hover { background-color: #128C7E; }
+
+        footer {
+            background-color: var(--oscuro);
+            color: var(--secundario);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cat-icon { font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Michi Café <span class="cat-icon">🐾</span></h1>
+    <p>Donde el café sabe mejor con un gato en el regazo</p>
+</header>
+
+<section class="hero">
+    <h2>¡Haz tu pedido ahora!</h2>
+    <p>Calidad premium y amor felino a domicilio</p>
+</section>
+
+<div class="container">
+    <h2 style="text-align: center; color: var(--principal);">Nuestro Menú Especial</h2>
+    
+    <div class="menu-section">
+        <div class="card">
+            <div class="card-content">
+                <h3>☕ Cappu-michi</h3>
+                <p>Espresso con leche cremosa y arte latte de gatito.</p>
+                <p><strong>Bs. 15</strong></p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <h3>🍰 Pastel Bigotes</h3>
+                <p>Torta de chocolate suave con crema de vainilla.</p>
+                <p><strong>Bs. 20</strong></p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <h3>🍵 Té Ronroneo</h3>
+                <p>Infusión relajante de manzanilla y lavanda.</p>
+                <p><strong>Bs. 12</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn-pedido" id="whatsappBtn">
+        Enviar Pedido por WhatsApp
+    </a>
+</div>
+
+<footer>
+    <p>&copy; 2024 Michi Café - Santa Cruz, Bolivia</p>
+    <p>Síguenos para ver fotos de nuestros michis residentes</p>
+</footer>
+
+<script>
+    // JAVASCRIPT - Lógica del Botón
+    document.getElementById('whatsappBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Configuración de los datos
+        const telefono = "59167652362"; // Incluye el código de país (591 para Bolivia)
+        const mensaje = encodeURIComponent("¡Hola Michi Café! 🐾 Me gustaría realizar un pedido de su menú. ¿Podrían ayudarme?");
+        
+        // Construcción de la URL de WhatsApp
+        const urlWhatsApp = `https://wa.me/${telefono}?text=${mensaje}`;
+        
+        // Abrir en una nueva pestaña
+        window.open(urlWhatsApp, '_blank');
+    });
+</script>
+
+</body>
+</html>
